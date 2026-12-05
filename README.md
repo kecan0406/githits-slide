@@ -31,6 +31,7 @@ pnpm exec playwright install chromium   # PDF, PNG 내보내기용. pnpm이 설�
 | `pnpm build` | 발표 본편을 정적 사이트로 빌드(*dist/*) |
 | `pnpm export` | 발표 본편 PDF(*githits-slide.pdf*, 쪽별 모드). 일부만: `pnpm export --range 1-5` |
 | `pnpm export:showcase` | 쇼케이스 PDF(*githits-showcase.pdf*) |
+| `pnpm deploy:site` | 발표 본편을 빌드해 Tangled `site` 브랜치에 올림(아래 배포) |
 
 PDF는 결과물이라 git에 올리지 않습니다.
 
@@ -57,3 +58,17 @@ PDF는 결과물이라 git에 올리지 않습니다.
 *slides.md*의 headmatter(`theme: none`, `colorSchema: dark`, `favicon`, `htmlAttrs`)를 그대로 두고 내용만 바꿉니다.
 다른 발표를 같은 레포에 더하려면 *slides.md*를 복사해 새 파일을 만들고 `pnpm exec slidev <파일>`로 띄웁니다.
 레이아웃과 컴포넌트는 루트에 있으므로 어느 덱에서나 같게 보입니다.
+
+
+배포
+----
+
+발표 본편은 [Tangled Sites](https://tangled.org/docs/sites/)로 https://kecan0406.tngl.sh/githits-slide/ 에
+올립니다. 레포 설정의 Sites에서 브랜치 `site`, 디렉터리 `/`, 타입 Sub-path로 두고, `tangled` 리모트를
+더한 뒤 `pnpm deploy:site`를 실행합니다. 스크립트가 `--base /githits-slide/`로 빌드해 결과물만 `site`
+브랜치에 강제로 푸시합니다.
+
+~~~~ bash
+git remote add tangled git@tangled.org:kecan0406.tngl.sh/githits-slide
+pnpm deploy:site
+~~~~
