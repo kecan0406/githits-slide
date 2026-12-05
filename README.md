@@ -63,12 +63,12 @@ PDF는 결과물이라 git에 올리지 않습니다.
 배포
 ----
 
-발표 본편은 [Tangled Sites](https://tangled.org/docs/sites/)로 https://kecan0406.tngl.sh/githits-slide/ 에
+발표 본편은 [Tangled Sites](https://tangled.org/docs/sites/)로 https://kecan0406.tngl.sh/githits-kr-slide/ 에
 올립니다. 레포 설정의 Sites에서 브랜치 `site`, 디렉터리 `/`, 타입 Sub-path로 두고, `tangled` 리모트를
-더한 뒤 `pnpm deploy:site`를 실행합니다. 스크립트가 `--base /githits-slide/`로 빌드해 결과물만 `site`
+더한 뒤 `pnpm deploy:site`를 실행합니다. 스크립트가 `--base /githits-kr-slide/`로 빌드해 결과물만 `site`
 브랜치에 강제로 푸시합니다.
 
 ~~~~ bash
-git remote add tangled git@tangled.org:kecan0406.tngl.sh/githits-slide
+git remote add tangled git@tangled.org:kecan0406.tngl.sh/githits-kr-slide
 pnpm deploy:site
 ~~~~
