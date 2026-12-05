@@ -1,0 +1,38 @@
+/*
+ * 코드 블록과 인라인 코드. 하이라이트 색은 setup/shiki.ts(githits-dark)가 정합니다.
+ * :root.dark까지 적어야 Slidev vars.css의 html.dark 값보다 우선합니다.
+ */
+
+:root,
+:root.dark {
+  --slidev-code-background: var(--gh-code-background);
+  --slidev-code-foreground: var(--gh-code-foreground);
+  --slidev-code-font-family: var(--gh-font-mono);
+  --slidev-code-font-size: var(--gh-text-code);
+  --slidev-code-line-height: 1.65;
+  --slidev-code-padding: 16px;
+  --slidev-code-radius: var(--gh-radius-card);
+  --slidev-code-margin: 16px 0;
+  --slidev-code-tab-divider: var(--gh-line);
+  --slidev-code-tab-text-color: var(--gh-dim);
+  --slidev-code-tab-active-text-color: var(--gh-ink);
+  --slidev-code-tab-font-size: var(--gh-text-micro);
+}
+
+.slidev-layout .slidev-code {
+  box-shadow: inset 0 0 0 1px var(--gh-line);
+}
+
+/*
+ * 인라인 코드는 사이트의 도구 이름처럼 배경 없는 오렌지 모노입니다.
+ * Slidev 기본 규칙(.slidev-layout :not(pre) > code)과 같은 세기라 뒤에 오는 이 규칙이 이깁니다.
+ */
+.slidev-layout :not(pre) > code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--gh-font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  color: var(--gh-secondary);
+}

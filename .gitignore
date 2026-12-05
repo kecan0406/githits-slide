@@ -1,0 +1,21 @@
+node_modules
+dist
+.slidev
+*.local
+.DS_Store
+.claude/settings.local.json
+
+# pnpm export, pnpm export:showcase 결과물
+/*.pdf
+/*.pptx
+/*.png
+/githits-slide/
+/githits-showcase/
+
+# 로컬 전용: 발표 메모와 에이전트 설정
+docs/
+CLAUDE.md
+.claude/
+.agents/
+.mcp.json
+skills-lock.json

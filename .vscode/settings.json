@@ -1,0 +1,9 @@
+{
+  // Slidev 문법(--- 구분자, 슬라이드 frontmatter, <br> 제목)을 markdown 포매터가 망가뜨리므로 끕니다.
+  "[markdown]": {
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false,
+    "editor.defaultFormatter": null
+  }
+}

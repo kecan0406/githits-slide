@@ -1,0 +1,105 @@
+/*
+ * 캔버스와 공통 클래스. 색과 크기는 --gh-* 변수(styles/tokens.ts)만 씁니다.
+ * theme: none이라 Slidev 기본 레이아웃 CSS는 로드되지 않고, Tailwind reset 위에 이 파일이 얹힙니다.
+ */
+
+:root,
+:root.dark {
+  --slidev-theme-primary: var(--gh-primary);
+  --slidev-slide-container-background: var(--gh-bg);
+  color-scheme: dark;
+}
+
+.slidev-slide-content {
+  background: var(--gh-bg);
+}
+
+::selection {
+  background: rgb(255 79 174 / 0.35);
+  color: var(--gh-ink);
+}
+
+.slidev-layout {
+  position: relative;
+  height: 100%;
+  padding: var(--gh-pad-y) var(--gh-pad-x);
+  font-family: var(--gh-font-sans);
+  font-size: var(--gh-text-body);
+  line-height: 1.65;
+  color: var(--gh-muted);
+  /* 한글 낱말이 줄 끝에서 쪼개지지 않게 하고, 긴 URL만 끊습니다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 장 아래 공통 줄(slide-bottom.vue)과 겹치지 않게 본문 장은 아래 여백을 조금 더 둡니다. */
+.slidev-layout.gh-has-footer {
+  padding-bottom: calc(var(--gh-pad-y) + 20px);
+}
+
+/* ---------------------------------------------------------------- 공통 클래스 */
+
+/* 워드마크와 같은 핑크→오렌지. 한 장에 한 곳(숫자, 짧은 낱말)만 씁니다. */
+.gh-gradient-text {
+  background: var(--gh-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/*
+ * 제목 왼쪽 여백에 매달리는 핑크 아이콘(사이트 .home-section-heading).
+ * 제목 첫 줄(1.22em) 가운데에 맞추고, 슬라이드 가장자리와 16px 이상 띄웁니다.
+ */
+.gh-heading-icon {
+  position: absolute;
+  left: calc(-0.8em - 12px);
+  top: 0.21em;
+  width: 0.8em;
+  height: 0.8em;
+  font-size: var(--gh-text-h1);
+  color: var(--gh-primary);
+}
+
+/* 오른쪽 아래로 반쯤 걸치는 와이어프레임 구체(사이트 .home-sphere-bg). */
+.gh-backdrop-sphere {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  aspect-ratio: 1;
+  transform: translate(30%, 25%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/*
+ * two-cols, two-cols-header가 함께 쓰는 두 단 격자. 긴 코드 줄이 단 폭을 밀어내지 않도록
+ * 최소 폭을 0으로 둡니다(넘치는 코드는 코드 블록 안에서 잘립니다).
+ */
+.gh-two-cols__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+/* default, two-cols, two-cols-header의 제목 위 eyebrow */
+.gh-layout-eyebrow {
+  margin: 0 0 10px;
+}
+
+.gh-layout-body {
+  position: relative;
+}
+
+.gh-layout-body > :first-child {
+  margin-top: 0;
+}
+
+.gh-layout-body > :last-child {
+  margin-bottom: 0;
+}
